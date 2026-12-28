@@ -9,9 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@remotion/player": "4.0.552",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

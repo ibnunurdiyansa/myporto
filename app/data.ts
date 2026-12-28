@@ -1,8 +1,13 @@
 import type { StaticImageData } from "next/image";
 import beenglishMobile from "@/public/images/beenglish-mobile.webp";
 import beenglish from "@/public/images/beenglish.webp";
+import beenglishFullMobile from "@/public/images/beenglish-full-mobile.webp";
+import beenglishFull from "@/public/images/beenglish-full.webp";
+import systemaFullMobile from "@/public/images/systema-full-mobile.webp";
+import systemaFull from "@/public/images/systema-full.webp";
 import systemaMobile from "@/public/images/systema-mobile.webp";
 import systema from "@/public/images/systema.webp";
+import toeflFull from "@/public/images/toefl-full.webp";
 import toeflMobile from "@/public/images/toefl-mobile.webp";
 import toeflQuiz from "@/public/images/toefl-quiz.webp";
 
@@ -15,38 +20,23 @@ export const profile = {
   whatsapp: "https://wa.me/62895331887310",
 };
 
+// src: tampilan awal; full: halaman penuh untuk animasi bergulir.
+type Screen = { src: StaticImageData; full: StaticImageData; alt: string };
+
 export type Project = {
   title: string;
   role: string;
   description: string;
   points: string[];
   tech: string[];
-  theme: "toefl" | "beenglish" | "systema";
-  desktop: { src: StaticImageData; alt: string };
-  mobile: { src: StaticImageData; alt: string };
+  tone: "mint" | "peach" | "coal";
+  desktop: Screen;
+  mobile: Screen;
   note?: string;
   repo?: string;
 };
 
 export const projects: Project[] = [
-  {
-    title: "Quiz Online TOEFL",
-    role: "Full-stack Developer, dalam tim",
-    description:
-      "Aplikasi latihan TOEFL yang menilai jawaban secara otomatis dan memberi rekomendasi belajar.",
-    points: [
-      "Empat bagian soal dengan timer.",
-      "Prediksi level kemampuan dengan metode Naïve Bayes.",
-    ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    theme: "toefl",
-    desktop: {
-      src: toeflQuiz,
-      alt: "Halaman soal bagian Structure dengan pilihan ganda dan timer",
-    },
-    mobile: { src: toeflMobile, alt: "Halaman hasil kuis di ponsel dengan prediksi level" },
-    note: "Gambar memakai soal dan nilai contoh.",
-  },
   {
     title: "Beenglish, Sistem Informasi Lembaga",
     role: "Dikerjakan sendiri",
@@ -57,9 +47,28 @@ export const projects: Project[] = [
       "Dilengkapi proyek panel admin terpisah.",
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
-    theme: "beenglish",
-    desktop: { src: beenglish, alt: "Beranda website Beenglish dengan ajakan mendaftar kursus" },
-    mobile: { src: beenglishMobile, alt: "Beranda Beenglish di ponsel" },
+    tone: "mint",
+    desktop: { src: beenglish, full: beenglishFull, alt: "Beranda website Beenglish dengan ajakan mendaftar kursus" },
+    mobile: { src: beenglishMobile, full: beenglishFullMobile, alt: "Beranda Beenglish di ponsel" },
+  },
+  {
+    title: "Quiz Online TOEFL",
+    role: "Full-stack Developer, dalam tim",
+    description:
+      "Aplikasi latihan TOEFL yang menilai jawaban secara otomatis dan memberi rekomendasi belajar.",
+    points: [
+      "Empat bagian soal dengan timer.",
+      "Prediksi level kemampuan dengan metode Naïve Bayes.",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    tone: "peach",
+    desktop: {
+      src: toeflQuiz,
+      full: toeflFull,
+      alt: "Halaman soal bagian Structure dengan pilihan ganda dan timer",
+    },
+    mobile: { src: toeflMobile, full: toeflMobile, alt: "Halaman hasil kuis di ponsel dengan prediksi level" },
+    note: "Gambar memakai soal dan nilai contoh.",
   },
   {
     title: "Desain Ulang Web Systema Precision",
@@ -67,9 +76,9 @@ export const projects: Project[] = [
     description: "Prototipe desain ulang profil perusahaan manufaktur yang responsif.",
     points: ["Halaman beranda, produk, tentang, dan kontak."],
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    theme: "systema",
-    desktop: { src: systema, alt: "Beranda prototipe web manufaktur dengan latar gelap" },
-    mobile: { src: systemaMobile, alt: "Beranda prototipe web manufaktur di ponsel" },
+    tone: "coal",
+    desktop: { src: systema, full: systemaFull, alt: "Beranda prototipe web manufaktur dengan latar gelap" },
+    mobile: { src: systemaMobile, full: systemaFullMobile, alt: "Beranda prototipe web manufaktur di ponsel" },
     note: "Proyek belajar, bukan situs resmi perusahaan.",
     repo: "https://github.com/ibnunurdiyansa/systema-precision",
   },
@@ -89,99 +98,66 @@ export const skills = [
   { level: "Dasar", items: ["Python"] },
 ];
 
-// start dan end memakai tahun desimal supaya bisa digambar di garis waktu (Apr 2026 = 2026.25).
 export type Entry = {
   period: string;
-  start: number;
-  end: number;
   title: string;
   place: string;
   detail?: string;
 };
 
-export type EntryGroup = { title: string; tone: "work" | "activity" | "education"; entries: Entry[] };
+export const experience: Entry[] = [
+  {
+    period: "Apr 2026 – sekarang",
+    title: "Engineering Technician",
+    place: "PT Summarecon Agung Tbk",
+    detail: "Inspeksi rutin gedung, pemantauan kondisi aset, dan pengelolaan data preventive maintenance.",
+  },
+  {
+    period: "Jan – Apr 2026",
+    title: "Production Operations & Welding Inspection",
+    place: "PT Systema Precision",
+    detail: "Operasional produksi dan pemeriksaan hasil pengelasan sesuai standar kualitas.",
+  },
+  {
+    period: "Jan – Feb 2025",
+    title: "System & Data Management Support",
+    place: "CV ACS Snack, Kota Tangerang",
+    detail: "Menyusun database pelanggan dan penjualan untuk 300+ warung, serta laporan penjualan mingguan.",
+  },
+  {
+    period: "Jun – Sep 2019",
+    title: "IT Support & Administrasi",
+    place: "BP3 Curug, Kabupaten Tangerang",
+    detail: "Instalasi dan perbaikan software, pendataan aset IT, dan dukungan teknis harian.",
+  },
+];
 
-export const timeline: EntryGroup[] = [
+export const education: Entry[] = [
   {
-    title: "Pekerjaan",
-    tone: "work",
-    entries: [
-      {
-        period: "Apr 2026 – sekarang",
-        start: 2026.25,
-        end: 2027,
-        title: "Engineering Technician",
-        place: "PT Summarecon Agung Tbk",
-        detail: "Inspeksi rutin gedung, pemantauan kondisi aset, dan pengelolaan data preventive maintenance.",
-      },
-      {
-        period: "Jan – Apr 2026",
-        start: 2026,
-        end: 2026.25,
-        title: "Production Operations & Welding Inspection",
-        place: "PT Systema Precision",
-        detail: "Operasional produksi dan pemeriksaan hasil pengelasan sesuai standar kualitas.",
-      },
-      {
-        period: "Jan – Feb 2025",
-        start: 2025,
-        end: 2025.17,
-        title: "System & Data Management Support",
-        place: "CV ACS Snack, Kota Tangerang",
-        detail: "Menyusun database pelanggan dan penjualan untuk 300+ warung, serta laporan penjualan mingguan.",
-      },
-      {
-        period: "Jun – Sep 2019",
-        start: 2019.42,
-        end: 2019.75,
-        title: "IT Support & Administrasi",
-        place: "BP3 Curug, Kabupaten Tangerang",
-        detail: "Instalasi dan perbaikan software, pendataan aset IT, dan dukungan teknis harian.",
-      },
-    ],
+    period: "2021 – 2026",
+    title: "S.Kom, Teknik Informatika",
+    place: "Universitas Pamulang",
+    detail: "IPK 3,27",
   },
   {
-    title: "Kegiatan",
-    tone: "activity",
-    entries: [
-      {
-        period: "2023",
-        start: 2023,
-        end: 2024,
-        title: "Ketua & Pemateri Pengabdian Masyarakat",
-        place: "SMK YAPISDA Cisoka",
-        detail: "Mengajarkan HTML, CSS, dan konsep dasar website kepada siswa SMK.",
-      },
-      {
-        period: "2020",
-        start: 2020,
-        end: 2021,
-        title: "Panitia PPDB, input data",
-        place: "SMKN 12 Kabupaten Tangerang",
-        detail: "Mendampingi pendaftaran online dan memeriksa kelengkapan data calon siswa.",
-      },
-    ],
+    period: "2018 – 2021",
+    title: "Rekayasa Perangkat Lunak",
+    place: "SMKN 12 Kabupaten Tangerang",
+  },
+];
+
+export const activities: Entry[] = [
+  {
+    period: "2023",
+    title: "Ketua & Pemateri Pengabdian Masyarakat",
+    place: "SMK YAPISDA Cisoka",
+    detail: "Mengajarkan HTML, CSS, dan konsep dasar website kepada siswa SMK.",
   },
   {
-    title: "Pendidikan",
-    tone: "education",
-    entries: [
-      {
-        period: "2021 – 2026",
-        start: 2021.67,
-        end: 2026.33,
-        title: "S.Kom, Teknik Informatika",
-        place: "Universitas Pamulang",
-        detail: "IPK 3,27",
-      },
-      {
-        period: "2018 – 2021",
-        start: 2018.5,
-        end: 2021.58,
-        title: "Rekayasa Perangkat Lunak",
-        place: "SMKN 12 Kabupaten Tangerang",
-      },
-    ],
+    period: "2020",
+    title: "Panitia PPDB, input data",
+    place: "SMKN 12 Kabupaten Tangerang",
+    detail: "Mendampingi pendaftaran online dan memeriksa kelengkapan data calon siswa.",
   },
 ];
 

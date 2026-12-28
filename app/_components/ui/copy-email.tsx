@@ -21,7 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="btn btn-solid min-w-44 cursor-pointer"
+      className="min-w-44 cursor-pointer rounded-full bg-white px-6 py-3.5 font-semibold text-coal transition hover:-translate-y-0.5 hover:bg-peach"
     >
       <span aria-live="polite">{label}</span>
     </button>
